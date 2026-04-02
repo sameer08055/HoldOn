@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="card_corner_radius">16dp</dimen>
+    <dimen name="card_padding">20dp</dimen>
+    <dimen name="card_margin_horizontal">20dp</dimen>
+    <dimen name="vote_button_size">90dp</dimen>
+    <dimen name="tag_corner_radius">20dp</dimen>
+    <dimen name="action_button_corner_radius">20dp</dimen>
+    <dimen name="header_text_size">26sp</dimen>
+    <dimen name="dilemma_text_size">16sp</dimen>
+    <dimen name="vote_label_text_size">16sp</dimen>
+    <dimen name="vote_subtitle_text_size">11sp</dimen>
+    <dimen name="tag_text_size">12sp</dimen>
+    <dimen name="donut_chart_size">180dp</dimen>
+    <dimen name="nav_elevation">8dp</dimen>
+</resources>

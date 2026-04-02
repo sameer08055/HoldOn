@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.HoldOn" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/header_text</item>
+        <item name="colorPrimaryVariant">@color/notification_bell</item>
+        <item name="colorOnPrimary">@color/text_on_dark</item>
+        <item name="colorSecondary">@color/wait_amber</item>
+        <item name="colorSecondaryVariant">@color/wait_amber</item>
+        <item name="colorOnSecondary">@color/text_on_dark</item>
+        <item name="android:colorBackground">@color/background_warm</item>
+        <item name="colorSurface">@color/background_surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:statusBarColor">@color/background_warm</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

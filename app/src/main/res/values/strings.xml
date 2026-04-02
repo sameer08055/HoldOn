@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hold On</string>
+    <string name="nav_feed">FEED</string>
+    <string name="nav_explore">EXPLORE</string>
+    <string name="nav_post">POST</string>
+    <string name="nav_vote">VOTE</string>
+    <string name="nav_profile">YOU</string>
+    <string name="vote_prompt">what would you do?</string>
+    <string name="stay">Stay</string>
+    <string name="wait">Wait</string>
+    <string name="let_go">Let Go</string>
+    <string name="stay_subtitle">hold on tight</string>
+    <string name="wait_subtitle">let it settle</string>
+    <string name="letgo_subtitle">set it free</string>
+    <string name="skip">Skip</string>
+    <string name="save">Save</string>
+    <string name="report">Report</string>
+    <string name="anonymous">anonymous</string>
+    <string name="community_spoken">the community has spoken</string>
+    <string name="next_dilemma">→ next dilemma</string>
+    <string name="saved_toast">Saved</string>
+    <string name="votes_format">✦ %d votes</string>
+    <string name="time_left_format">◷ %s left</string>
+    <string name="you_chose_format">you and %d%% chose %s</string>
+    <string name="people_voted_format">%d people voted on this dilemma</string>
+</resources>
