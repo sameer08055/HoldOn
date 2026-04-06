@@ -1,6 +1,7 @@
 package com.holdon.app;
 
 import android.os.Bundle;
+import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
@@ -8,9 +9,11 @@ import androidx.fragment.app.Fragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.holdon.app.fragments.PlaceholderFragment;
 import com.holdon.app.fragments.VoteFragment;
+import com.holdon.app.utils.FirebaseManager;
 
 public class MainActivity extends AppCompatActivity {
 
+    private static final String TAG = "MainActivity";
     private BottomNavigationView bottomNavigation;
 
     @Override
@@ -18,12 +21,27 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        bottomNavigation = findViewById(R.id.bottom_navigation);
+        // Sign in anonymously first, then set up UI
+        FirebaseManager.getInstance().signInAnonymously(new FirebaseManager.AuthCallback() {
+            @Override
+            public void onSuccess(String uid) {
+                Log.d(TAG, "Signed in: " + uid);
+                setupNavigation(savedInstanceState);
+            }
 
-        // Set Vote as default selected tab
+            @Override
+            public void onFailure(String error) {
+                Log.e(TAG, "Auth failed: " + error);
+                // Still set up UI even if auth fails
+                setupNavigation(savedInstanceState);
+            }
+        });
+    }
+
+    private void setupNavigation(Bundle savedInstanceState) {
+        bottomNavigation = findViewById(R.id.bottom_navigation);
         bottomNavigation.setSelectedItemId(R.id.nav_vote);
 
-        // Load the Vote fragment by default
         if (savedInstanceState == null) {
             loadFragment(new VoteFragment());
         }

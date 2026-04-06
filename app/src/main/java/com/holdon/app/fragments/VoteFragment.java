@@ -4,8 +4,8 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,9 +22,9 @@ import androidx.fragment.app.Fragment;
 import com.holdon.app.R;
 import com.holdon.app.models.Dilemma;
 import com.holdon.app.utils.DonutChartView;
+import com.holdon.app.utils.FirebaseManager;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class VoteFragment extends Fragment {
@@ -97,58 +97,31 @@ public class VoteFragment extends Fragment {
 
         donutChart = view.findViewById(R.id.donut_chart);
 
-        // Load sample data
-        loadSampleDilemmas();
+        // Initialize empty list to avoid null crashes
+        dilemmas = new ArrayList<>();
 
         // Set up click listeners
         setupClickListeners();
 
-        // Show first dilemma
-        showDilemma(currentIndex);
+        // Load from Firebase (will call showDilemma when ready)
+        loadSampleDilemmas();
     }
 
     private void loadSampleDilemmas() {
-        dilemmas = new ArrayList<>();
+        FirebaseManager.getInstance().loadDilemmas(new FirebaseManager.DilemmasCallback() {
+            @Override
+            public void onLoaded(List<Dilemma> loaded) {
+                dilemmas = loaded;
+                if (!dilemmas.isEmpty()) {
+                    showDilemma(0);
+                }
+            }
 
-        dilemmas.add(new Dilemma(
-                "1", "user_anon_1", true,
-                "My parents want me to take over the family business. I want to be a musician. I feel torn between duty and passion.",
-                Arrays.asList("family", "passion", "duty"),
-                56, "13h", "6 hours ago",
-                31, 22, 47
-        ));
-
-        dilemmas.add(new Dilemma(
-                "2", "user_anon_2", true,
-                "I got a job offer in another city but my partner doesn't want to move. Do I choose my career or my relationship?",
-                Arrays.asList("career", "love", "moving"),
-                128, "8h", "2 hours ago",
-                18, 35, 47
-        ));
-
-        dilemmas.add(new Dilemma(
-                "3", "user_anon_3", true,
-                "My best friend told me a secret about someone I care about. Do I keep the secret or tell the truth?",
-                Arrays.asList("friendship", "honesty", "trust"),
-                89, "22h", "12 hours ago",
-                42, 28, 30
-        ));
-
-        dilemmas.add(new Dilemma(
-                "4", "user_anon_4", true,
-                "I've been at my job for 5 years. It's stable but I'm miserable. Should I quit without a backup plan?",
-                Arrays.asList("career", "risk", "happiness"),
-                203, "6h", "1 hour ago",
-                25, 40, 35
-        ));
-
-        dilemmas.add(new Dilemma(
-                "5", "user_anon_5", true,
-                "My family wants me to attend every holiday gathering but it's draining my mental health. Should I set boundaries?",
-                Arrays.asList("family", "mental health", "boundaries"),
-                74, "18h", "4 hours ago",
-                20, 15, 65
-        ));
+            @Override
+            public void onFailure(String error) {
+                Log.e("VoteFragment", "Failed to load: " + error);
+            }
+        });
     }
 
     private void setupClickListeners() {
@@ -178,10 +151,10 @@ public class VoteFragment extends Fragment {
 
         // Populate card
         txtAuthor.setText(dilemma.getAuthorName());
-        txtPostedAgo.setText(dilemma.getPostedAgo());
+        txtPostedAgo.setText(getTimeAgo(dilemma.getTimestamp()));
         txtDilemma.setText(dilemma.getText());
         txtVoteCount.setText(String.format("✦ %d votes", dilemma.getTotalVotes()));
-        txtTimeLeft.setText(String.format("◷ %s left", dilemma.getTimeLeft()));
+        txtTimeLeft.setText("◷ 24h left");
 
         // Populate tags
         tagsContainer.removeAllViews();
@@ -236,6 +209,20 @@ public class VoteFragment extends Fragment {
     private void onVote(String choice) {
         if (hasVoted) return;
         hasVoted = true;
+        FirebaseManager.getInstance().submitVote(
+                dilemmas.get(currentIndex).getId(),
+                choice,
+                new FirebaseManager.VoteCallback() {
+                    @Override
+                    public void onSuccess() {
+                        Log.d("VoteFragment", "Vote saved!");
+                    }
+                    @Override
+                    public void onFailure(String error) {
+                        Log.e("VoteFragment", "Vote failed: " + error);
+                    }
+                }
+        );
 
         Dilemma dilemma = dilemmas.get(currentIndex);
 
@@ -377,5 +364,17 @@ public class VoteFragment extends Fragment {
                     showDilemma(currentIndex + 1);
                 })
                 .start();
+    }
+
+    private String getTimeAgo(long timestamp) {
+        long diff = System.currentTimeMillis() - timestamp;
+        long minutes = diff / 60000;
+        long hours = minutes / 60;
+        long days = hours / 24;
+
+        if (minutes < 1) return "just now";
+        if (minutes < 60) return minutes + " minutes ago";
+        if (hours < 24) return hours + " hours ago";
+        return days + " days ago";
     }
 }
