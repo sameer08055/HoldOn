@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "808310227275",
+    "project_id": "hold-on-b7dca",
+    "storage_bucket": "hold-on-b7dca.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:808310227275:android:10fe4132c918262b5f28ce",
+        "android_client_info": {
+          "package_name": "com.holdon.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCUvQiKk7N08EwrSP3KWcc2ZHgk_TzdcQ8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
